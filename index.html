@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fal Uygulaması V3</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background: linear-gradient(to right, #f3e7e9, #e3eeff); }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input, select, button { margin: 10px; padding: 10px; font-size: 16px; width: 80%; }
+        button { background: #6b48ff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #5439cc; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        #result { margin-top: 20px; font-style: italic; color: green; }
+        .info { font-size: 14px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fal Zamanı V3!</h1>
+        <p>Doğum tarihinizi ve fal türünü seçin. Sadece 0.0003 ETH (~0.8$). <br>Bağışlar (Lösev+Otizm) için manuel gönderim yapılacak!</p>
+        <div class="info">Toplama adresi: 0x7e40D859...</div>
+        <input type="text" id="birthDate" placeholder="Doğum Tarihi (GG/AA/YYYY)" />
+        <input type="text" id="question" placeholder="İlişki sorusu (opsiyonel)" />
+        <select id="falType">
+            <option value="tarot">Tarot Falı</option>
+            <option value="harita">Doğum Haritası</option>
+            <option value="iliski">İlişki Falı</option>
+        </select>
+        <br>
+        <button onclick="connectWallet()">Cüzdan Bağla (MetaMask)</button>
+        <br>
+        <button onclick="requestFal()" id="falButton" disabled>Fal Al (0.0003 ETH)</button>
+        <div id="result"></div>
+    </div>
+    <script src="https://unpkg.com/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
